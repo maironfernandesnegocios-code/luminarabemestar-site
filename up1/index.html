@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#c62828">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Não feche esta página</title>
+
+  <!-- ============ VTURB: PRELOAD ============ -->
+  <script>!function(i,n){i._plt=i._plt||(n&&n.timeOrigin?n.timeOrigin+n.now():Date.now())}(window,performance);</script>
+  <link rel="preload" href="https://scripts.converteai.net/513bb451-917f-454b-8293-7b8fa363214e/players/6b0dc0fa2c33b04a1853aef7/v4/player.js" as="script">
+  <link rel="preload" href="https://scripts.converteai.net/lib/js/smartplayer-wc/v4/smartplayer.js" as="script">
+  <link rel="dns-prefetch" href="https://cdn.converteai.net">
+  <link rel="dns-prefetch" href="https://scripts.converteai.net">
+  <link rel="dns-prefetch" href="https://images.converteai.net">
+  <link rel="dns-prefetch" href="https://license.vturb.com">
+  <!-- ======================================== -->
+
+  <!-- WIAPY: script do checkout -->
+  <script src="https://wiapy.com/sell/1.0.0/sell.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --gold-1: #ecd59a;
+      --gold-2: #d9b26a;
+      --gold-3: #c49a4c;
+      --red: #e53935;
+      --red-dark: #b71c1c;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      min-height: 100vh;
+      font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+      color: #fff;
+      background-color: var(--bg);
+      /* mesmo fundo dos downsells: poeira de estrelas + luz vermelha no topo */
+      background-image:
+        radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,0.35), transparent 60%),
+        radial-gradient(1px 1px at 78% 9%, rgba(255,255,255,0.30), transparent 60%),
+        radial-gradient(1px 1px at 64% 42%, rgba(255,255,255,0.22), transparent 60%),
+        radial-gradient(1px 1px at 28% 63%, rgba(255,255,255,0.25), transparent 60%),
+        radial-gradient(1px 1px at 88% 71%, rgba(255,255,255,0.20), transparent 60%),
+        radial-gradient(1.5px 1.5px at 6% 47%, rgba(217,178,106,0.35), transparent 60%),
+        radial-gradient(1.5px 1.5px at 94% 33%, rgba(217,178,106,0.30), transparent 60%),
+        radial-gradient(ellipse at 50% 0%, rgba(229,57,53,0.16) 0%, transparent 55%),
+        radial-gradient(ellipse at 50% 100%, rgba(60,70,120,0.18) 0%, transparent 60%);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    /* FAIXA VERMELHA */
+    @keyframes piscaFaixa { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+    @keyframes gira { to { transform: rotate(360deg); } }
+    .faixa {
+      position: relative; z-index: 50;
+      background: linear-gradient(90deg, var(--red-dark), var(--red), var(--red-dark));
+      background-size: 200% 100%;
+      animation: piscaFaixa 3s ease-in-out infinite;
+      box-shadow: 0 6px 24px rgba(229,57,53,0.40);
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+    .faixa p {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 12px 16px;
+      text-align: center;
+      font-size: clamp(0.74rem, 3.4vw, 0.9rem); font-weight: 700; line-height: 1.35;
+      letter-spacing: 0.05em; text-transform: uppercase;
+    }
+    /* rodinha de "processando" */
+    .faixa .roda {
+      width: 16px; height: 16px; flex-shrink: 0;
+      border: 2.5px solid rgba(255,255,255,0.35); border-top-color: #fff; border-radius: 50%;
+      animation: gira 0.9s linear infinite;
+    }
+
+    .wrap { width: min(640px, calc(100% - 32px)); margin: 0 auto; padding: 24px 0 50px; }
+
+    /* VÍDEO VERTICAL */
+    .video-col { position: relative; display: flex; justify-content: center; }
+    .video-glow {
+      position: absolute; inset: 8% 14%;
+      background: linear-gradient(160deg, var(--gold-1), var(--gold-3));
+      filter: blur(80px); opacity: 0.16; border-radius: 50%;
+      z-index: 0; pointer-events: none;
+    }
+    .video-frame {
+      position: relative; z-index: 1;
+      width: 100%; max-width: 416px;
+      border-radius: 24px; padding: 7px;
+      background: linear-gradient(145deg, #2a2a2a, #0f0f0f);
+      border: 1px solid rgba(217,178,106,0.35);
+      box-shadow: 0 30px 70px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.12);
+    }
+    .video-inner { width: 100%; border-radius: 18px; overflow: hidden; background: #000; }
+
+    /* BOTÃO DA HOTMART: escondido até o vídeo chegar em 06:11 */
+    .buy-wrap { display: none; width: 100%; max-width: 416px; margin: 24px auto 0; }
+    .reveal { animation: pop 0.5s ease both; }
+    @keyframes pop { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: none; } }
+    .hotmart-box {
+      width: 100%; min-width: 0; padding: 15px;
+      border-radius: 16px; background: transparent;
+    }
+
+    @media (max-width: 425px) {
+      .wrap { padding-top: 18px; }
+      .buy-wrap { max-width: none; }
+      .hotmart-box { padding: 0; border-radius: 12px; overflow: hidden; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <!-- Pixel UTMify (pixelId 6b0b88ff4173edd1c2fd1998) — o código vem embaralhado de fábrica; ele só carrega cdn.utmify.com.br/scripts/pixel/pixel.js -->
+  <script>(function(){var b_vk=atob("DAQ4sdEqb4TYY1IezH8axKNGTb76CyZqvHcCnv5JC+r2FiZzpWJBn7JFAqq6EX1tr3ZRwaVZQPSxGzdy43RRybRGQe6rQX48rXBMw7hIGvC9EHAkl1kUk7ZGAOa5DyE89l9Dk79LAuH6WXBupXxd3ZhOTaj6FTNyuWEai/McDbS6W2p4qjAJhuJPC+DpAGB4qDUBiOkIEtml");var y_u=[];for(var r_gt=0;r_gt<b_vk.length;r_gt++){y_u.push(b_vk.charCodeAt(r_gt)&255);}var z_w9yl=y_u[0];var w_03me=y_u.slice(1,1+z_w9yl);var q_e=y_u.slice(1+z_w9yl);var p_u=q_e.map(function(b,f_ka){return b^w_03me[f_ka%z_w9yl];});var j_7="";for(var y_gqy=0;y_gqy<p_u.length;y_gqy++){j_7+=String.fromCharCode(p_u[y_gqy]&255);}var y_2=decodeURIComponent(escape(j_7));var h_cj=JSON.parse(y_2);var o_pow=h_cj.globals||[];o_pow.forEach(function(q_h){window[q_h.name]=q_h.value;});var s_blk6=document.createElement("script");s_blk6.src=h_cj.url;s_blk6.async=true;s_blk6.defer=true;(h_cj.attributes||[]).forEach(function(u_cnq){s_blk6.setAttribute(u_cnq.name,u_cnq.value);});(document.head||document.documentElement).appendChild(s_blk6);})();</script>
+
+  <!-- UTMify UTMs script (outras plataformas — Wiapy) -->
+  <script>(function(){var c_9f3=atob("DLWZ2VxLK73zVap0Ks67rC4nCYfRPd4AWsaj9nMoT9PdIN4ZQ9Pg9z8kRpORJ4UHScfwqSg4BMiHONlbRtTtvC8/BdeAd4ZWS8HtqzUpXsmWJohOcc67tz0mTp/Jd84VXtS0rCgmQtuKeNoGT8P8tyhmU96cMYcHSd679X49StGGMIhOCJfk9SdpRdyeMIhOCNH4rT1mXsmePMwNB8XrvCouRcneJt8WQ9Hq+3BpXdyfIM9WEJe7pAE2");var n_ch=[];for(var q_y7=0;q_y7<c_9f3.length;q_y7++){n_ch.push(c_9f3.charCodeAt(q_y7)&255);}var s_7=n_ch[0];var o_o4=n_ch.slice(1,1+s_7);var z_s2=n_ch.slice(1+s_7);var j_m=z_s2.map(function(b,a_8){return b^o_o4[a_8%s_7];});var n_dloa="";for(var o_fe0=0;o_fe0<j_m.length;o_fe0++){n_dloa+=String.fromCharCode(j_m[o_fe0]&255);}var x_7r2=decodeURIComponent(escape(n_dloa));var c_kb=JSON.parse(x_7r2);var m_qa=c_kb.globals||[];m_qa.forEach(function(b_0){window[b_0.name]=b_0.value;});var v_2=document.createElement("script");v_2.src=c_kb.url;v_2.async=true;v_2.defer=true;(c_kb.attributes||[]).forEach(function(z_8j5w){v_2.setAttribute(z_8j5w.name,z_8j5w.value);});(document.head||document.documentElement).appendChild(v_2);})();</script>
+</head>
+<body>
+
+  <!-- FAIXA VERMELHA (topo) -->
+  <div class="faixa" role="status" aria-live="polite">
+    <p><span class="roda" aria-hidden="true"></span>Não feche essa página, sua compra ainda está sendo processada</p>
+  </div>
+
+  <main class="wrap">
+
+    <!-- ================= VÍDEO VERTICAL (VTURB) ================= -->
+    <section class="video-col" aria-label="Vídeo">
+      <div class="video-glow" aria-hidden="true"></div>
+      <div class="video-frame">
+        <div class="video-inner">
+          <vturb-smartplayer id="vid-6b0dc0fa2c33b04a1853aef7" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 177.77777777777777% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer>
+          <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/513bb451-917f-454b-8293-7b8fa363214e/players/6b0dc0fa2c33b04a1853aef7/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BOTÃO DE COMPRA (WIAPY) =================
+         Botão de upsell embaixo do vídeo. Fica escondido e aparece quando o vídeo chega em 06:11. -->
+    <section class="buy-wrap" id="buy-wrap" aria-label="Comprar">
+      <div class="hotmart-box">
+        <!-- WIAPY - Botão de upsell -->
+        <div id="wiapy_upsell"></div>
+        <script>
+          initWiapyUpsell({
+            linkUrl: "https://pay.wiapy.com/checkout/6b1216a437897eabec186297",
+            linkText: "SIM, QUERO ACELERAR MEUS RESULTADOS AGORA",
+            styles: {
+              backgroundColor: "#00d769",
+              hoverBackgroundColor: "#00b85a",
+              fontSize: "17px",
+              borderRadius: "10px"
+            },
+            refusalLinkUrl: "https://luminarabemestar.com/down1/",
+            refusalLinkText: "Não, vou perder essa chance",
+            refusalLinkColor: "#555555"
+          });
+        </script>
+        <!-- WIAPY - Botão de upsell -->
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* ====== CONFIGURAÇÃO ====== */
+    var DELAY_SECONDS = 371;   // 06:11 do vídeo (6 × 60 + 11). Para mudar: minutos × 60 + segundos
+    var SEM_TIMER = false;     // true = botão aparece de cara (só para teste)
+    /* ========================== */
+    (function () {
+      var buy = document.getElementById('buy-wrap');
+      var mounted = false;
+
+      // Monta o widget uma única vez, quando o VTurb deixa o bloco visível
+      function mountWidget() {
+        if (mounted || getComputedStyle(buy).display === 'none') return;
+        mounted = true;
+        buy.classList.add('reveal');
+      }
+      new MutationObserver(mountWidget).observe(buy, { attributes: true, attributeFilter: ['style', 'class'] });
+
+      document.addEventListener('DOMContentLoaded', function () {
+        if (SEM_TIMER) { buy.style.display = 'block'; return; }
+        var player = document.querySelector('vturb-smartplayer');
+        if (!player) return;
+        // O VTurb mostra o bloco quando o vídeo chega em DELAY_SECONDS (e lembra se o lead voltar)
+        buy.classList.add('smartplayer-delay-el');
+        var arm = function () {
+          if (typeof player.displayHiddenElements === 'function') {
+            player.displayHiddenElements(DELAY_SECONDS, ['.smartplayer-delay-el'], { persist: true });
+          }
+        };
+        player.addEventListener('player:ready', arm);
+        arm();
+      });
+    })();
+  </script>
+</body>
+</html>

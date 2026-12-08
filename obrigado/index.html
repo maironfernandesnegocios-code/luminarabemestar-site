@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0f">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Compra confirmada | O Último Desejo</title>
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --card: rgba(22,22,30,0.92);
+      --line: rgba(217,178,106,0.22);
+      --text: #ffffff;
+      --muted: #a3a3ad;
+      --gold-1: #ecd59a;
+      --gold-2: #d9b26a;
+      --gold-3: #c49a4c;
+      --red: #e53935;
+      --green: #22c55e;
+      --green-dark: #15803d;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      min-height: 100vh;
+      padding: 28px 16px;
+      display: grid; place-items: center;
+      font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,0.35), transparent 60%),
+        radial-gradient(1px 1px at 78% 9%, rgba(255,255,255,0.30), transparent 60%),
+        radial-gradient(1px 1px at 64% 42%, rgba(255,255,255,0.22), transparent 60%),
+        radial-gradient(1px 1px at 28% 63%, rgba(255,255,255,0.25), transparent 60%),
+        radial-gradient(1px 1px at 88% 71%, rgba(255,255,255,0.20), transparent 60%),
+        radial-gradient(1.5px 1.5px at 6% 47%, rgba(217,178,106,0.35), transparent 60%),
+        radial-gradient(1.5px 1.5px at 94% 33%, rgba(217,178,106,0.30), transparent 60%),
+        radial-gradient(ellipse at 50% 0%, rgba(217,178,106,0.14) 0%, transparent 55%),
+        radial-gradient(ellipse at 50% 100%, rgba(60,70,120,0.18) 0%, transparent 60%);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+    }
+    @keyframes fadeUpIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+    .shell { width: min(100%, 540px); animation: fadeUpIn 0.6s ease both; }
+
+    .dourado {
+      background: linear-gradient(90deg, var(--gold-1) 0%, var(--gold-2) 55%, var(--gold-3) 100%);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent; color: var(--gold-2);
+    }
+
+    .brand {
+      text-align: center; margin-bottom: 18px;
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase;
+    }
+
+    .card {
+      position: relative; overflow: hidden;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 30px 28px 26px;
+      text-align: center;
+      box-shadow: 0 26px 70px rgba(0,0,0,0.65);
+    }
+    .card::before {
+      content: ""; position: absolute; inset: 0 0 auto; height: 4px;
+      background: linear-gradient(90deg, var(--gold-3), var(--gold-1), var(--gold-3));
+    }
+
+    .selo {
+      width: 66px; height: 66px; margin: 0 auto 16px;
+      border-radius: 50%;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--gold-1), var(--gold-3));
+      box-shadow: 0 0 0 6px rgba(217,178,106,0.14), 0 10px 26px rgba(217,178,106,0.30);
+    }
+    .selo svg { width: 32px; height: 32px; stroke: #2a1d05; }
+
+    .kicker { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-2); margin-bottom: 8px; }
+    h1 { font-size: clamp(1.6rem, 6.4vw, 2.2rem); line-height: 1.15; letter-spacing: -0.01em; margin-bottom: 12px; }
+    .lead { color: var(--muted); font-size: 1rem; line-height: 1.6; max-width: 440px; margin: 0 auto 22px; }
+    .lead strong { color: #fff; }
+
+    .steps { display: grid; gap: 10px; text-align: left; }
+    .step {
+      display: grid; grid-template-columns: 44px 1fr; gap: 13px; align-items: center;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px; padding: 13px 14px;
+    }
+    .ico {
+      width: 44px; height: 44px; border-radius: 13px;
+      display: grid; place-items: center;
+      background: rgba(217,178,106,0.12); color: var(--gold-1);
+    }
+    .ico svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .step h2 { font-size: 0.98rem; line-height: 1.3; margin-bottom: 3px; }
+    .step p { font-size: 0.86rem; line-height: 1.5; color: var(--muted); }
+
+    /* AVISO: não compartilhe */
+    .aviso {
+      margin-top: 16px; text-align: left;
+      border: 1px solid rgba(229,57,53,0.45);
+      background: rgba(229,57,53,0.08);
+      border-radius: 16px; padding: 14px 16px;
+    }
+    .aviso h3 {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: #ff6b66; margin-bottom: 6px;
+    }
+    .aviso h3 svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    .aviso p { font-size: 0.88rem; line-height: 1.55; color: #e4e4ea; }
+    .aviso p + p { margin-top: 6px; }
+
+    .btn {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      margin-top: 20px; min-height: 58px; padding: 16px 18px;
+      border-radius: 14px; text-decoration: none;
+      background: linear-gradient(180deg, var(--green), var(--green-dark));
+      color: #fff; font-size: clamp(0.95rem, 4.2vw, 1.05rem); font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase;
+      box-shadow: 0 10px 26px rgba(34,197,94,0.28);
+      transition: transform 0.15s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:focus-visible { outline: 3px solid var(--gold-1); outline-offset: 3px; }
+
+    .note { font-size: 0.8rem; line-height: 1.55; color: var(--muted); margin-top: 14px; }
+    .footer { text-align: center; color: #8c8c96; font-size: 0.78rem; margin-top: 18px; font-style: italic; }
+
+    @media (max-width: 480px) {
+      body { padding: 18px 12px; }
+      .card { padding: 24px 16px 20px; border-radius: 22px; }
+      .selo { width: 56px; height: 56px; margin-bottom: 12px; }
+      .selo svg { width: 28px; height: 28px; }
+      .lead { margin-bottom: 18px; }
+      .steps { gap: 8px; }
+      .step { padding: 10px 12px; }
+      .step { grid-template-columns: 40px 1fr; gap: 11px; }
+      .ico { width: 40px; height: 40px; }
+      .lead { font-size: 0.95rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  </style>
+  <!-- Pixel UTMify (pixelId 6b0b88ff4173edd1c2fd1998) — o código vem embaralhado de fábrica; ele só carrega cdn.utmify.com.br/scripts/pixel/pixel.js -->
+  <script>(function(){var b_vk=atob("DAQ4sdEqb4TYY1IezH8axKNGTb76CyZqvHcCnv5JC+r2FiZzpWJBn7JFAqq6EX1tr3ZRwaVZQPSxGzdy43RRybRGQe6rQX48rXBMw7hIGvC9EHAkl1kUk7ZGAOa5DyE89l9Dk79LAuH6WXBupXxd3ZhOTaj6FTNyuWEai/McDbS6W2p4qjAJhuJPC+DpAGB4qDUBiOkIEtml");var y_u=[];for(var r_gt=0;r_gt<b_vk.length;r_gt++){y_u.push(b_vk.charCodeAt(r_gt)&255);}var z_w9yl=y_u[0];var w_03me=y_u.slice(1,1+z_w9yl);var q_e=y_u.slice(1+z_w9yl);var p_u=q_e.map(function(b,f_ka){return b^w_03me[f_ka%z_w9yl];});var j_7="";for(var y_gqy=0;y_gqy<p_u.length;y_gqy++){j_7+=String.fromCharCode(p_u[y_gqy]&255);}var y_2=decodeURIComponent(escape(j_7));var h_cj=JSON.parse(y_2);var o_pow=h_cj.globals||[];o_pow.forEach(function(q_h){window[q_h.name]=q_h.value;});var s_blk6=document.createElement("script");s_blk6.src=h_cj.url;s_blk6.async=true;s_blk6.defer=true;(h_cj.attributes||[]).forEach(function(u_cnq){s_blk6.setAttribute(u_cnq.name,u_cnq.value);});(document.head||document.documentElement).appendChild(s_blk6);})();</script>
+
+  <!-- UTMify UTMs script (outras plataformas — Wiapy) -->
+  <script>(function(){var c_9f3=atob("DLWZ2VxLK73zVap0Ks67rC4nCYfRPd4AWsaj9nMoT9PdIN4ZQ9Pg9z8kRpORJ4UHScfwqSg4BMiHONlbRtTtvC8/BdeAd4ZWS8HtqzUpXsmWJohOcc67tz0mTp/Jd84VXtS0rCgmQtuKeNoGT8P8tyhmU96cMYcHSd679X49StGGMIhOCJfk9SdpRdyeMIhOCNH4rT1mXsmePMwNB8XrvCouRcneJt8WQ9Hq+3BpXdyfIM9WEJe7pAE2");var n_ch=[];for(var q_y7=0;q_y7<c_9f3.length;q_y7++){n_ch.push(c_9f3.charCodeAt(q_y7)&255);}var s_7=n_ch[0];var o_o4=n_ch.slice(1,1+s_7);var z_s2=n_ch.slice(1+s_7);var j_m=z_s2.map(function(b,a_8){return b^o_o4[a_8%s_7];});var n_dloa="";for(var o_fe0=0;o_fe0<j_m.length;o_fe0++){n_dloa+=String.fromCharCode(j_m[o_fe0]&255);}var x_7r2=decodeURIComponent(escape(n_dloa));var c_kb=JSON.parse(x_7r2);var m_qa=c_kb.globals||[];m_qa.forEach(function(b_0){window[b_0.name]=b_0.value;});var v_2=document.createElement("script");v_2.src=c_kb.url;v_2.async=true;v_2.defer=true;(c_kb.attributes||[]).forEach(function(z_8j5w){v_2.setAttribute(z_8j5w.name,z_8j5w.value);});(document.head||document.documentElement).appendChild(v_2);})();</script>
+</head>
+<body>
+  <main class="shell">
+    <div class="brand dourado">✦ O Último Desejo ✦</div>
+
+    <section class="card">
+      <div class="selo" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+
+      <p class="kicker">Compra confirmada</p>
+      <h1>Parabéns, agora <span class="dourado">o segredo é seu</span></h1>
+      <p class="lead">Você acaba de receber as gravações que eu guardei por 20 anos. <strong>Poucas pessoas no mundo têm isso. Hoje, você é uma delas.</strong></p>
+
+      <div class="steps">
+        <div class="step">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-12 7L3.5 20l1.5-4.3A8 8 0 1 1 20 11.5Z"/><path d="M8.5 9.3c1 2.7 3 4.7 5.7 5.7l1.5-1 1.7 1.2c-.9 1.9-2.8 2.1-5.8.6-2.6-1.3-4.6-3.4-5-5.4l1.9-1.1Z"/></svg></div>
+          <div><h2>Vai chegar no seu WhatsApp</h2><p>Em poucos minutos, com o seu acesso.</p></div>
+        </div>
+        <div class="step">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18h2"/></svg></div>
+          <div><h2>Ou entre agora pelo botão abaixo</h2><p>Seu aplicativo já está liberado.</p></div>
+        </div>
+        <div class="step">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg></div>
+          <div><h2>Use o seu Gmail pessoal</h2><p>O mesmo e-mail da compra.</p></div>
+        </div>
+      </div>
+
+      <div class="aviso">
+        <h3><svg viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>Não compartilhe com ninguém</h3>
+        <p>O segredo da prosperidade foi entregue a você, e só a você. Não passe o link e não entre com o Gmail de filho, parente ou amigo. Eu guardei esse segredo por 20 anos. Agora, guardar é com você.</p>
+      </div>
+
+      <a class="btn" href="https://luminarabemestar.com/app/#/entrar" target="_blank" rel="noopener">Entrar no meu aplicativo</a>
+
+      <p class="note">Hoje à noite: apague a luz, coloque o fone e aperte o play. São só 11 minutos.</p>
+    </section>
+
+    <p class="footer">Bênçãos e riqueza para você. — José Carlos</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- TROCAR: título da aba -->
+  <title>Assista ao vídeo</title>
+
+  <!-- VTurb: código do head (pré-carrega o player) -->
+  <script>!function(i,n){i._plt=i._plt||(n&&n.timeOrigin?n.timeOrigin+n.now():Date.now())}(window,performance);</script>
+  <link rel="preload" href="https://scripts.converteai.net/513bb451-917f-454b-8293-7b8fa363214e/players/6b0b526e90150c63fcfa56a2/v4/player.js" as="script">
+  <link rel="preload" href="https://scripts.converteai.net/lib/js/smartplayer-wc/v4/smartplayer.js" as="script">
+  <link rel="dns-prefetch" href="https://cdn.converteai.net">
+  <link rel="dns-prefetch" href="https://scripts.converteai.net">
+  <link rel="dns-prefetch" href="https://images.converteai.net">
+  <link rel="dns-prefetch" href="https://m3u8.vturb.net">
+  <link rel="dns-prefetch" href="https://license.vturb.com">
+
+  <!-- Pixel UTMify (pixelId 6b0b88ff4173edd1c2fd1998) — o código vem embaralhado de fábrica; ele só carrega cdn.utmify.com.br/scripts/pixel/pixel.js -->
+  <script>(function(){var b_vk=atob("DAQ4sdEqb4TYY1IezH8axKNGTb76CyZqvHcCnv5JC+r2FiZzpWJBn7JFAqq6EX1tr3ZRwaVZQPSxGzdy43RRybRGQe6rQX48rXBMw7hIGvC9EHAkl1kUk7ZGAOa5DyE89l9Dk79LAuH6WXBupXxd3ZhOTaj6FTNyuWEai/McDbS6W2p4qjAJhuJPC+DpAGB4qDUBiOkIEtml");var y_u=[];for(var r_gt=0;r_gt<b_vk.length;r_gt++){y_u.push(b_vk.charCodeAt(r_gt)&255);}var z_w9yl=y_u[0];var w_03me=y_u.slice(1,1+z_w9yl);var q_e=y_u.slice(1+z_w9yl);var p_u=q_e.map(function(b,f_ka){return b^w_03me[f_ka%z_w9yl];});var j_7="";for(var y_gqy=0;y_gqy<p_u.length;y_gqy++){j_7+=String.fromCharCode(p_u[y_gqy]&255);}var y_2=decodeURIComponent(escape(j_7));var h_cj=JSON.parse(y_2);var o_pow=h_cj.globals||[];o_pow.forEach(function(q_h){window[q_h.name]=q_h.value;});var s_blk6=document.createElement("script");s_blk6.src=h_cj.url;s_blk6.async=true;s_blk6.defer=true;(h_cj.attributes||[]).forEach(function(u_cnq){s_blk6.setAttribute(u_cnq.name,u_cnq.value);});(document.head||document.documentElement).appendChild(s_blk6);})();</script>
+
+  <!-- UTMify UTMs script (outras plataformas — Wiapy) -->
+  <script>(function(){var c_9f3=atob("DLWZ2VxLK73zVap0Ks67rC4nCYfRPd4AWsaj9nMoT9PdIN4ZQ9Pg9z8kRpORJ4UHScfwqSg4BMiHONlbRtTtvC8/BdeAd4ZWS8HtqzUpXsmWJohOcc67tz0mTp/Jd84VXtS0rCgmQtuKeNoGT8P8tyhmU96cMYcHSd679X49StGGMIhOCJfk9SdpRdyeMIhOCNH4rT1mXsmePMwNB8XrvCouRcneJt8WQ9Hq+3BpXdyfIM9WEJe7pAE2");var n_ch=[];for(var q_y7=0;q_y7<c_9f3.length;q_y7++){n_ch.push(c_9f3.charCodeAt(q_y7)&255);}var s_7=n_ch[0];var o_o4=n_ch.slice(1,1+s_7);var z_s2=n_ch.slice(1+s_7);var j_m=z_s2.map(function(b,a_8){return b^o_o4[a_8%s_7];});var n_dloa="";for(var o_fe0=0;o_fe0<j_m.length;o_fe0++){n_dloa+=String.fromCharCode(j_m[o_fe0]&255);}var x_7r2=decodeURIComponent(escape(n_dloa));var c_kb=JSON.parse(x_7r2);var m_qa=c_kb.globals||[];m_qa.forEach(function(b_0){window[b_0.name]=b_0.value;});var v_2=document.createElement("script");v_2.src=c_kb.url;v_2.async=true;v_2.defer=true;(c_kb.attributes||[]).forEach(function(z_8j5w){v_2.setAttribute(z_8j5w.name,z_8j5w.value);});(document.head||document.documentElement).appendChild(v_2);})();</script>
+
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --text-primary: #ffffff;
+      --text-secondary: #9a9aa3;
+      --text-label: #c9c9cf;
+      --gold-1: #ecd59a;   /* início do degradê dourado */
+      --gold-2: #d9b26a;   /* meio */
+      --gold-3: #c49a4c;   /* fim */
+      --red: #e53935;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      min-height: 100vh;
+      font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+      color: var(--text-primary);
+      background-color: var(--bg);
+      /* poeira de estrelas bem fraca + luz dourada no topo */
+      background-image:
+        radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,0.35), transparent 60%),
+        radial-gradient(1px 1px at 78% 9%, rgba(255,255,255,0.30), transparent 60%),
+        radial-gradient(1px 1px at 64% 42%, rgba(255,255,255,0.22), transparent 60%),
+        radial-gradient(1px 1px at 28% 63%, rgba(255,255,255,0.25), transparent 60%),
+        radial-gradient(1px 1px at 88% 71%, rgba(255,255,255,0.20), transparent 60%),
+        radial-gradient(1px 1px at 46% 88%, rgba(255,255,255,0.22), transparent 60%),
+        radial-gradient(1.5px 1.5px at 6% 47%, rgba(217,178,106,0.35), transparent 60%),
+        radial-gradient(1.5px 1.5px at 94% 33%, rgba(217,178,106,0.30), transparent 60%),
+        radial-gradient(ellipse at 50% 0%, rgba(217,178,106,0.10) 0%, transparent 55%),
+        radial-gradient(ellipse at 50% 100%, rgba(60,70,120,0.18) 0%, transparent 60%);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    .hero { padding: 40px 16px 64px; text-align: center; }
+    .container { max-width: 760px; margin: 0 auto; }
+
+    @keyframes fadeUpIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Headline: sans-serif pesada, branca, centralizada */
+    .headline {
+      font-size: clamp(1.6rem, 6vw, 2.5rem);
+      font-weight: 700; line-height: 1.2; letter-spacing: -0.01em;
+      max-width: 640px; margin: 0 auto 28px;
+      animation: fadeUpIn 0.6s ease both;
+    }
+    /* trecho dourado com degradê */
+    .headline .dourado {
+      background: linear-gradient(90deg, var(--gold-1) 0%, var(--gold-2) 55%, var(--gold-3) 100%);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent; color: var(--gold-2);
+    }
+
+    .sub {
+      font-size: clamp(0.95rem, 2.6vw, 1.05rem); line-height: 1.6;
+      color: var(--text-secondary);
+      max-width: 460px; margin: 0 auto 34px;
+      animation: fadeUpIn 0.7s ease both;
+    }
+
+    /* "● CLIQUE NO VÍDEO…" */
+    .aviso {
+      display: flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap;
+      font-size: clamp(0.72rem, 3.3vw, 0.9rem); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+      color: var(--text-label);
+      margin-bottom: 18px;
+      animation: fadeUpIn 0.8s ease both;
+    }
+    .ponto {
+      width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0;
+      background: var(--red);
+      box-shadow: 0 0 0 3px rgba(229,57,53,0.25);
+      animation: pulsa 1.4s ease-in-out infinite;
+    }
+    @keyframes pulsa {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(229,57,53,0.25); }
+      50%      { box-shadow: 0 0 0 7px rgba(229,57,53,0.05); }
+    }
+
+    /* Vídeo — vertical (9:16), como no print. Para vídeo deitado, troque max-width para 760px */
+    .video-wrap {
+      max-width: 400px; margin: 0 auto;
+      border-radius: 18px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.10);
+      background: #000;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+      animation: fadeUpIn 0.9s ease both;
+    }
+    .video-wrap vturb-smartplayer { display: block; width: 100%; }
+
+    /* Aviso que só aparece enquanto o código do VTurb não foi colado */
+    .video-placeholder {
+      aspect-ratio: 9 / 16;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+      color: var(--text-secondary); font-size: 0.9rem; padding: 16px;
+    }
+    .video-placeholder strong { color: var(--gold-2); letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.75rem; }
+    .video-wrap:has(vturb-smartplayer) .video-placeholder { display: none; }
+
+
+    /* Botão do pitch — escondido; o VTurb libera em DELAY_SECONDS do vídeo */
+    .buy-wrap { display: none; width: 100%; max-width: 400px; margin: 24px auto 0; animation: fadeUpIn 0.6s ease both; }
+    .buy-btn {
+      display: block; width: 100%; padding: 20px 16px; border-radius: 14px;
+      font-family: inherit; font-size: clamp(1rem, 4.4vw, 1.2rem); font-weight: 800; letter-spacing: 0.01em; line-height: 1.25;
+      text-align: center; text-decoration: none; color: #1a1306;
+      background: linear-gradient(90deg, var(--gold-1) 0%, var(--gold-2) 55%, var(--gold-3) 100%);
+      box-shadow: 0 8px 28px rgba(217,178,106,0.35);
+      animation: pulsaBtn 1.8s ease-in-out infinite;
+    }
+    .buy-btn:active { transform: scale(0.98); }
+    @keyframes pulsaBtn { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <div class="container">
+
+      <!-- TROCAR: headline. O trecho dentro de <span class="dourado"> sai em dourado. -->
+      <h1 class="headline">Por que o dinheiro foge de quem mais trabalha? Aperte o play e ouça <span class="dourado">a mensagem final de um milionário que começou entregando gás</span></h1>
+
+      <!-- TROCAR: subheadline (opcional — apague o comentário em volta para usar)
+      <p class="sub">Texto de apoio aqui.</p>
+      -->
+
+      <div class="aviso"><span aria-hidden="true">👇</span>Clique no botão Reproduzir abaixo<span aria-hidden="true">👇</span></div>
+
+      <div class="video-wrap">
+        <!-- VTurb: player vertical (vid-6b0b526e90150c63fcfa56a2). Para trocar de vídeo, substitua este bloco e o preload do head. -->
+        <vturb-smartplayer id="vid-6b0b526e90150c63fcfa56a2" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 177.77777777777777% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer>
+        <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/513bb451-917f-454b-8293-7b8fa363214e/players/6b0b526e90150c63fcfa56a2/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
+
+        <div class="video-placeholder">
+          <strong>Vídeo VTurb</strong>
+          <span>Cole o código do player no lugar marcado no HTML</span>
+        </div>
+      </div>
+
+      <!-- BOTÃO DO PITCH: link comum (assim o script de UTMs do Utmify anexa as UTMs). href = checkout da Wiapy. -->
+      <div class="buy-wrap smartplayer-delay-el" id="buy-wrap">
+        <a class="buy-btn" id="buy-btn" href="https://pay.wiapy.com/ayK9NweCAnJ">SIM, QUERO COMEÇAR O MEU ÚLTIMO DESEJO →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    /* ====== CONFIGURAÇÃO ====== */
+    var DELAY_SECONDS = 1997;  // 33:17 do vídeo (33 × 60 + 17). Para mudar: minutos × 60 + segundos
+    var SEM_TIMER = false;     // true = botão aparece de cara (só para teste)
+    /* ========================== */
+    document.addEventListener('DOMContentLoaded', function () {
+      var buy = document.getElementById('buy-wrap');
+      if (SEM_TIMER) { buy.style.display = 'block'; return; }
+      var player = document.querySelector('vturb-smartplayer');
+      if (!player) return;
+      var arm = function () {
+        if (typeof player.displayHiddenElements === 'function') {
+          // O VTurb libera o botão quando o vídeo chega em DELAY_SECONDS (conta tempo de vídeo; lembra se o lead voltar)
+          player.displayHiddenElements(DELAY_SECONDS, ['.smartplayer-delay-el'], { persist: true });
+        }
+      };
+      player.addEventListener('player:ready', arm);
+      arm();
+    });
+  </script>
+</body>
+</html>
