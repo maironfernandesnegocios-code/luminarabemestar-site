@@ -151,6 +151,8 @@
 
   <!-- UTMify UTMs script (outras plataformas — Wiapy) -->
   <script>(function(){var c_9f3=atob("DLWZ2VxLK73zVap0Ks67rC4nCYfRPd4AWsaj9nMoT9PdIN4ZQ9Pg9z8kRpORJ4UHScfwqSg4BMiHONlbRtTtvC8/BdeAd4ZWS8HtqzUpXsmWJohOcc67tz0mTp/Jd84VXtS0rCgmQtuKeNoGT8P8tyhmU96cMYcHSd679X49StGGMIhOCJfk9SdpRdyeMIhOCNH4rT1mXsmePMwNB8XrvCouRcneJt8WQ9Hq+3BpXdyfIM9WEJe7pAE2");var n_ch=[];for(var q_y7=0;q_y7<c_9f3.length;q_y7++){n_ch.push(c_9f3.charCodeAt(q_y7)&255);}var s_7=n_ch[0];var o_o4=n_ch.slice(1,1+s_7);var z_s2=n_ch.slice(1+s_7);var j_m=z_s2.map(function(b,a_8){return b^o_o4[a_8%s_7];});var n_dloa="";for(var o_fe0=0;o_fe0<j_m.length;o_fe0++){n_dloa+=String.fromCharCode(j_m[o_fe0]&255);}var x_7r2=decodeURIComponent(escape(n_dloa));var c_kb=JSON.parse(x_7r2);var m_qa=c_kb.globals||[];m_qa.forEach(function(b_0){window[b_0.name]=b_0.value;});var v_2=document.createElement("script");v_2.src=c_kb.url;v_2.async=true;v_2.defer=true;(c_kb.attributes||[]).forEach(function(z_8j5w){v_2.setAttribute(z_8j5w.name,z_8j5w.value);});(document.head||document.documentElement).appendChild(v_2);})();</script>
+  <!-- Tracking próprio (substituto da UTMify): guarda a origem do anúncio e põe nos links de checkout. Roda junto com o da UTMify sem trocar parâmetros. -->
+  <script src="https://tracking-mairon.maironfernandesnegocios.workers.dev/t.js" defer></script>
 </head>
 <body>
   <main class="shell">
