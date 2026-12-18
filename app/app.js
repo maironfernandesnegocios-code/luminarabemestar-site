@@ -358,6 +358,7 @@
         <p class="muted mt2" style="font-size:1.1rem">Seu primeiro ritual já foi montado com as suas respostas. Que tal começar agora?</p>
         <a href="#/ritual" class="btn btn-primary btn-lg btn-block mt4 pulse">Começar a primeira sessão</a>
         <a href="#/inicio" class="btn btn-secondary btn-block mt2">Ir para o início</a>
+        <div style="text-align:left">${comunidadeCard()}</div>
         ${installHint()}</div>`;
     }
     const head = `<div class="row">${s > 0 ? `<button class="cbtn" data-act="q-back" aria-label="Voltar" style="margin-left:-12px">${I.left}</button>` : '<span style="width:24px"></span>'}
@@ -410,9 +411,9 @@
   }
   function comunidadeCard() {
     const url = CFG.comunidade; if (!url) return "";
-    return `<a href="${esc(url)}" target="_blank" rel="noopener" class="card acl mt3"><span class="acl-e" aria-hidden="true">👥</span>
-      <span class="grow"><b>Entre na nossa comunidade</b><br><span class="small muted">Grupo no WhatsApp para conversar com quem também está no Último Desejo.</span></span>
-      <span class="gold acl-go" aria-hidden="true">→</span></a>`;
+    return `<a href="${esc(url)}" target="_blank" rel="noopener" class="card wa-card mt3"><span class="wa-ico">${WA_ICO}</span>
+      <span class="grow"><b>Entre no grupo do Último Desejo</b><br><span class="small">Converse com quem está no mesmo caminho que você.</span></span>
+      <span class="wa-btn">Entrar</span></a>`;
   }
 
   function weekCard() {
@@ -436,6 +437,7 @@
       <div class="eyebrow">O Último Desejo</div>
       <h1 class="mt1">${greeting()}${u.name ? `, ${esc(firstName(u.name))}` : ""}</h1>
       <p class="muted">${r.complete ? "Ritual de hoje concluído. Volte amanhã para o próximo passo." : "Seu ritual de hoje está pronto."}</p>
+      ${comunidadeCard()}
       <div class="mt3">${weekCard()}</div>
       <div class="card mt2">
         <p class="small dim">${new Date().getHours() >= 18 ? "🌙" : "☀️"} Ritual de hoje · ${r.minutes} min</p>
@@ -450,7 +452,6 @@
         <div class="bar mt2"><i style="width:${lv.pct}%"></i></div>
         <p class="small dim mt1">${lv.next ? `Faltam ${lv.remaining} ${lv.remaining === 1 ? "sessão" : "sessões"} para ${lv.next.name}` : "Você chegou ao nível máximo"}</p></div>
       ${offer && r.complete ? `<aside class="prod mt2" aria-label="Recomendação" ${themeVars(offer)}><a href="#/loja/${offer.slug}" style="display:block"><img src="${offer.thumb}" alt=""><div class="in"><span class="small dim">Para ir além</span><h3 class="mt1">${esc(offer.title)}</h3><p class="small muted mt1">${esc(offer.subtitle)}</p><p class="mt2" style="color:var(--a);font-weight:600">Conhecer →</p></div></a></aside>` : ""}
-      ${comunidadeCard()}
       ${acelereBlock()}
       ${installHint()}
     </div>`;
@@ -708,8 +709,12 @@
 
   // ───────── navegação ─────────
   const TABS = [["inicio", "Início", I.home], ["jornada", "Jornada", I.map], ["audios", "Áudios", I.head], ["diario", "Diário", I.book], ["perfil", "Perfil", I.user]];
+  const WA_ICO = `<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2l-.5-.3Z"/></svg>`;
   function renderNav(active) {
-    nav.innerHTML = `<div class="in">${TABS.map(([k, l, ic]) => `<a href="#/${k}" ${active === k ? 'aria-current="page"' : ""}>${ic}<span>${l}</span></a>`).join("")}</div>`;
+    const tab = ([k, l, ic]) => `<a href="#/${k}" ${active === k ? 'aria-current="page"' : ""}>${ic}<span>${l}</span></a>`;
+    const grupo = CFG.comunidade ? `<a href="${esc(CFG.comunidade)}" target="_blank" rel="noopener" class="nav-wa">${WA_ICO}<span>Grupo</span></a>` : "";
+    nav.classList.toggle("six", !!grupo);
+    nav.innerHTML = `<div class="in">${TABS.slice(0, 2).map(tab).join("")}${grupo}${TABS.slice(2).map(tab).join("")}</div>`;
   }
 
   let lastRoute = "";

@@ -189,3 +189,11 @@ ul.check li::before { content: "✓"; position: absolute; left: 0; color: var(--
 .acl-e { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 1.4rem; background: rgb(255 255 255 / .05); }
 .acl-go { flex: none; font-size: 1.2rem; }
 .acl-hot { border-color: var(--gold); box-shadow: 0 10px 30px -16px rgb(223 191 131 / .6); }
+
+/* grupo do WhatsApp */
+#nav.six .in { grid-template-columns: repeat(6, 1fr); }
+#nav a.nav-wa { color: #25d366; font-weight: 600; }
+.wa-card { display: flex; gap: 12px; align-items: center; padding: 14px; background: linear-gradient(180deg, rgb(37 211 102 / .16), rgb(37 211 102 / .07)); border-color: rgb(37 211 102 / .45); }
+.wa-ico { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #25d366; color: #fff; }
+.wa-ico svg { width: 26px; height: 26px; }
+.wa-btn { flex: none; background: #25d366; color: #fff; font-weight: 700; font-size: .9rem; padding: 9px 14px; border-radius: 999px; }
