@@ -1,5 +1,5 @@
 /* Offline: guarda o app (telas, textos e imagens). Os áudios vêm da internet e o navegador os mantém em cache. */
-const CACHE = "ud-1796003937061";
+const CACHE = "ud-1797565000000";
 const SHELL = ["./", "index.html", "app.css", "app.js", "conteudo.js", "config.js", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "img/ultimo-desejo.webp", "img/guia-de-aceleracao.webp", "img/ancora-da-abundancia.webp",
   "img/ultimo-desejo-thumb.webp", "img/guia-de-aceleracao-thumb.webp", "img/ancora-da-abundancia-thumb.webp"];

@@ -303,6 +303,51 @@
     </div>`;
   }
 
+  // ───────── instalar o app (primeira tela de quem abre no navegador) ─────────
+  const isStandalone = () => window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  const UA = navigator.userAgent;
+  const isIOS = /iphone|ipad|ipod/i.test(UA) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const inAppBrowser = /Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly|Snapchat/i.test(UA);
+  const iosNotSafari = isIOS && /CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(UA);
+  let installed = false;
+  const shareIco = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m8 7 4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>`;
+  const plusIco = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>`;
+  const iStep = (n, html) => `<li class="ist"><span class="isn">${n}</span><span class="grow">${html}</span></li>`;
+
+  function viewInstalar() {
+    const skip = `<button class="btn btn-ghost btn-block mt3 small" data-act="install-skip">Continuar sem instalar</button>`;
+    const head = `${brand()}
+      <img src="icons/icon-192.png" alt="" class="iapp mt4">
+      <h1 class="center mt3" style="font-size:1.9rem">Coloque o app na tela do seu celular</h1>
+      <p class="center muted mt2">É só um toque. Depois, o Último Desejo abre direto pelo ícone, como qualquer aplicativo.</p>`;
+    let body;
+    if (installed) {
+      body = `<div class="card mt4 center"><p style="font-size:2rem">✨</p><b>Pronto! O ícone já está na sua tela.</b><p class="small muted mt1">Feche esta página e abra o app pelo ícone do Último Desejo.</p></div>
+        <button class="btn btn-secondary btn-block mt3" data-act="install-skip">Continuar por aqui mesmo</button>`;
+      return `<div class="fade" style="min-height:80dvh;display:flex;flex-direction:column;justify-content:center">${head}${body}</div>`;
+    }
+    if (inAppBrowser) {
+      body = `<div class="card mt4"><b>Abra no navegador primeiro</b><ol class="isteps mt2">
+        ${iStep(1, `Toque nos <b>três pontinhos</b> (⋯ ou ⋮) no canto da tela.`)}
+        ${iStep(2, `Escolha <b>“Abrir no navegador”</b>${isIOS ? " (Safari)" : " (Chrome)"}.`)}
+        ${iStep(3, `Lá, você coloca o app na tela com um toque.`)}</ol></div>`;
+    } else if (deferredInstall) {
+      body = `<button class="btn btn-primary btn-lg btn-block mt4 pulse" data-act="install">${plusIco} Adicionar à tela inicial</button>`;
+    } else if (isIOS) {
+      body = `<div class="card mt4"><ol class="isteps">
+        ${iStep(1, `Toque no botão <b>Compartilhar</b> <span class="gold iico">${shareIco}</span> ${iosNotSafari ? "(no topo ou no rodapé)" : "na barra de baixo do Safari"}.`)}
+        ${iStep(2, `Role a lista e toque em <b>“Adicionar à Tela de Início”</b> <span class="gold iico">${plusIco}</span>.`)}
+        ${iStep(3, `Toque em <b>Adicionar</b>. Pronto: o ícone aparece na sua tela.`)}</ol></div>
+        ${iosNotSafari ? "" : `<p class="center gold mt3 bounce" aria-hidden="true">↓ o botão Compartilhar fica aqui embaixo ↓</p>`}`;
+    } else {
+      body = `<div class="card mt4"><ol class="isteps">
+        ${iStep(1, `Toque no menu <b>⋮</b> no canto de cima do navegador.`)}
+        ${iStep(2, `Toque em <b>“Instalar app”</b> ou <b>“Adicionar à tela inicial”</b>.`)}
+        ${iStep(3, `Confirme. Pronto: o ícone aparece na sua tela.`)}</ol></div>`;
+    }
+    return `<div class="fade" style="min-height:80dvh;display:flex;flex-direction:column;justify-content:center">${head}${body}${skip}</div>`;
+  }
+
   // quiz de boas-vindas: 5 perguntas, a primeira é o nome
   const Q = { step: 0, name: "", mood: null, objective: null, minutes: null };
   function viewQuiz() {
@@ -656,17 +701,20 @@
       toast(p ? `${p.title} liberado ✨` : "Código inválido.");
       go(p ? "#/jornada" : "#/loja"); return;
     }
-    if (!S.user && r !== "entrar") { go("#/entrar"); return; }
+    if (!S.user && !isStandalone() && !S.installSkip && !S.pendingCode && r !== "instalar") { go("#/instalar"); return; }
+    if (r === "instalar" && (S.user || isStandalone())) { go("#/entrar"); return; }
+    if (!S.user && r !== "entrar" && r !== "instalar") { go("#/entrar"); return; }
     if (S.user && !S.user.onboarded && r !== "quiz") { go("#/quiz"); return; }
     if (S.user && S.user.onboarded && (r === "entrar" || (r === "quiz" && Q.step !== 5))) { go("#/inicio"); return; }
 
     const route = parts.join("/");
     if (route !== lastRoute) RS = null;
-    const full = r === "entrar" || r === "quiz" || r === "ritual";
+    const full = r === "entrar" || r === "instalar" || r === "quiz" || r === "ritual";
     document.body.classList.toggle("full", full);
 
     let html = "";
     if (r === "entrar") html = viewEntrar();
+    else if (r === "instalar") html = viewInstalar();
     else if (r === "quiz") html = viewQuiz();
     else if (r === "inicio") html = viewInicio();
     else if (r === "ritual") html = viewRitual();
@@ -681,7 +729,7 @@
     main.innerHTML = html;
     renderNav(["inicio", "jornada", "audios", "diario", "perfil"].includes(r) ? r : r === "audio" ? "audios" : r === "loja" ? "perfil" : "");
     if (route !== lastRoute) { window.scrollTo(0, 0); lastRoute = route; }
-    document.title = ({ entrar: "Entrar", quiz: "Boas-vindas", inicio: "Início", ritual: "Ritual", jornada: "Jornada", audios: "Áudios", audio: "Player", diario: "Diário", loja: "Loja", perfil: "Perfil" }[r] || "O Último Desejo") + " · O Último Desejo";
+    document.title = ({ entrar: "Entrar", instalar: "Instalar", quiz: "Boas-vindas", inicio: "Início", ritual: "Ritual", jornada: "Jornada", audios: "Áudios", audio: "Player", diario: "Diário", loja: "Loja", perfil: "Perfil" }[r] || "O Último Desejo") + " · O Último Desejo";
     mini.dataset.slug = ""; mini.innerHTML = "";
     sync();
     const focus = $("#nome") || $("#email");
@@ -702,7 +750,13 @@
       case "q-min": Q.minutes = Number(v); b.setAttribute("aria-pressed", "true"); next(); break;
       case "q-per": b.setAttribute("aria-pressed", "true"); finishQuiz(v); Q.step = 5; render(); break;
       case "q-skip": finishQuiz(null); Q.step = 0; go("#/inicio"); break;
-      case "install": if (deferredInstall) { deferredInstall.prompt(); deferredInstall = null; } break;
+      case "install":
+        if (deferredInstall) {
+          const ev = deferredInstall; deferredInstall = null; ev.prompt();
+          ev.userChoice.then((c) => { if (c && c.outcome === "accepted") { installed = true; } render(); }).catch(() => render());
+        }
+        break;
+      case "install-skip": S.installSkip = true; save(); go("#/entrar"); break;
 
       case "r-msg": markDone("msg"); RS = "checkin"; render(); break;
       case "r-mood": S.checkins[today()] = v; save(); award(`checkin:${today()}`, C.points.checkin, "check-in"); delete S.swap[today()]; save(); RS = "audio"; setTimeout(render, 200); break;
@@ -798,7 +852,8 @@
 
   // ───────── instalação e offline ─────────
   let deferredInstall = null;
-  window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredInstall = e; });
+  window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredInstall = e; if (/^#\/?(instalar|inicio|perfil)/.test(location.hash)) render(); });
+  window.addEventListener("appinstalled", () => { installed = true; deferredInstall = null; if (location.hash.startsWith("#/instalar")) render(); });
   if ("serviceWorker" in navigator && location.protocol !== "file:") {
     window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
   }

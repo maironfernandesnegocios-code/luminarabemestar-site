@@ -173,3 +173,13 @@ ul.check li::before { content: "✓"; position: absolute; left: 0; color: var(--
 .day.cur { border-color: var(--gold); background: rgb(223 191 131 / .06); }
 
 @media (min-width: 700px) { h1 { font-size: 2.4rem; } }
+
+/* tela de instalar o app */
+.iapp { width: 88px; height: 88px; border-radius: 22px; margin-left: auto; margin-right: auto; display: block; box-shadow: 0 14px 40px -14px rgb(223 191 131 / .55); }
+.isteps { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.ist { display: flex; gap: 12px; align-items: flex-start; line-height: 1.45; }
+.isn { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: .9rem; color: #1a1226; background: linear-gradient(180deg, var(--gold2), var(--gold)); }
+.iico { display: inline-flex; vertical-align: middle; }
+.bounce { animation: bounce 1.6s ease-in-out infinite; }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .bounce { animation: none; } }
