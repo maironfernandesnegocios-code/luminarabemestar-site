@@ -14,7 +14,7 @@ window.UD_CONFIG = {
 
   // "Acelere seus resultados!" (Início e Loja): checkouts da Cakto dos upsells e order bumps.
   acelere: [
-    { emoji: "🧭", titulo: "Guia da Aceleração", linha: "O passo a passo para acelerar seus resultados.", preco: "R$ 67,00", link: "https://pay.cakto.com.br/w5adheb" },
+    { emoji: "🧭", titulo: "Guia da Aceleração", linha: "O passo a passo para acelerar seus resultados.", preco: "R$ 197,00", link: "https://pay.cakto.com.br/w5adheb" },
     { emoji: "⚓", titulo: "Âncora da Abundância", linha: "Fixe a abundância na sua rotina, todos os dias.", preco: "R$ 97,00", link: "https://pay.cakto.com.br/38gsvvn" },
     { emoji: "🧲", titulo: "Imã da Prosperidade", linha: "Os 4 itens abaixo juntos, com 30% de desconto.", preco: "R$ 36,94", de: "R$ 52,77", link: "https://pay.cakto.com.br/3dwne6r", destaque: true },
     { emoji: "🎵", titulo: "50 Frequências do Despertar", linha: "Frequências para ouvir no seu dia a dia.", preco: "R$ 14,90", link: "https://pay.cakto.com.br/36n8vex" },
