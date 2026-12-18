@@ -400,7 +400,11 @@
   // "Acelere seus resultados!": upsells e order bumps da Cakto
   function acelereBlock() {
     const L = CFG.acelere || []; if (!L.length) return "";
-    return `<section class="mt4" aria-labelledby="acl"><h2 id="acl">Acelere seus resultados!</h2>
+    if (!S.acelereStart) { S.acelereStart = Date.now(); save(); }
+    const left = S.acelereStart + 864e5 - Date.now();
+    const timer = left > 0 ? `<div class="acl-timer mt2" data-ate="${S.acelereStart + 864e5}"><span class="acl-clock" data-clock>${hms(left)}</span>
+        <p class="small mt1">Essa é a última oportunidade de encurtar totalmente o tempo de chegada da sua nova vida!</p></div>` : "";
+    return `<section class="mt4" aria-labelledby="acl"><h2 id="acl">Acelere seus resultados!</h2>${timer}
       <p class="small dim mt1">Se você já comprou algum destes, é só ignorar: ele já está liberado para você.</p>
       ${L.map((x) => `<a href="${esc(x.link)}" target="_blank" rel="noopener" class="card acl mt2 ${x.destaque ? "acl-hot" : ""}">
         <span class="acl-e" aria-hidden="true">${x.emoji || "✨"}</span>
@@ -409,6 +413,14 @@
         <span class="gold acl-go" aria-hidden="true">→</span></a>`).join("")}
     </section>`;
   }
+  const hms = (ms) => { const t = Math.max(0, Math.floor(ms / 1000)); return `${pad(Math.floor(t / 3600))}:${pad(Math.floor(t / 60) % 60)}:${pad(t % 60)}`; };
+  setInterval(() => {
+    document.querySelectorAll(".acl-timer").forEach((el) => {
+      const left = Number(el.dataset.ate) - Date.now();
+      if (left <= 0) { el.remove(); return; }
+      el.querySelector("[data-clock]").textContent = hms(left);
+    });
+  }, 1000);
   function comunidadeCard() {
     const url = CFG.comunidade; if (!url) return "";
     return `<a href="${esc(url)}" target="_blank" rel="noopener" class="card wa-card mt3"><span class="wa-ico">${WA_ICO}</span>
