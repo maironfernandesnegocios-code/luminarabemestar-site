@@ -4,8 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Última chance | Âncora da Abundância</title>
-  <!-- WIAPY: script do checkout -->
-  <script src="https://wiapy.com/sell/1.0.0/sell.min.js"></script>
   <style>
     :root {
       --bg: #0a0a0f;
@@ -148,9 +146,17 @@
     .degrau.novo b small { font-size: 0.42em; vertical-align: 0.9em; margin-right: 1px; }
     .seta { color: var(--red); font-size: 1.1rem; font-weight: 900; padding-bottom: 4px; }
 
+    /* botão de aceitar (Cakto) no mesmo visual de antes */
+    cakto-upsell-accept { display: block; width: 100%; }
+    cakto-upsell-accept::part(button) {
+      width: 100%; background-color: #00d769; color: #fff; font-family: system-ui, -apple-system, Roboto, sans-serif; font-size: 22px; font-weight: 800;
+      padding: 26px 16px; border-radius: 14px; border: 0; cursor: pointer;
+    }
+    cakto-upsell-accept::part(button):hover { background-color: #00b85a; }
     /* recusa invisível */
-    #wiapy_upsell a:last-of-type { font-size: 11px !important; margin-top: 16px !important; color: transparent !important; }
-    #wiapy_upsell a:last-of-type:hover { color: transparent !important; }
+    cakto-upsell-reject { display: block; margin-top: 16px; }
+    cakto-upsell-reject::part(button) { background: transparent !important; color: transparent !important; border: 0 !important; box-shadow: none !important; font-size: 11px; }
+    cakto-upsell-reject::part(button):hover { color: transparent !important; }
 
     .fecho {
       margin: -2px 0 12px;
@@ -190,26 +196,28 @@
 
       <p class="fecho"><strong>Última oportunidade neste pedido.</strong> A próxima leva pode não ter vaga.</p>
 
-      <!-- WIAPY - Botão de upsell -->
-      <div id="wiapy_upsell"></div>
-      <script>
-        initWiapyUpsell({
-          linkUrl: "https://pay.wiapy.com/checkout/6b1229936cbd55ab22871a11",
-          linkText: "SIM, QUERO MANTER MEU RESULTADO E MINHA PROSPERIDADE",
-          styles: {
-            backgroundColor: "#00d769",
-            hoverBackgroundColor: "#00b85a",
-            fontSize: "22px",
-            fontWeight: "800",
-            padding: "26px 16px",
-            borderRadius: "14px"
-          },
-          refusalLinkUrl: "https://prosppagiobrigado.netlify.app/",
-          refusalLinkText: "Não, obrigado. Vou seguir sem a Âncora.",
-          refusalLinkColor: "transparent"
-        });
-      </script>
-      <!-- WIAPY - Botão de upsell -->
+      <!-- CAKTO - Botões de upsell de 1 clique (oferta 3aq7uk4) -->
+      <div id="cakto_upsell">
+        <cakto-upsell-buttons>
+          <cakto-upsell-accept
+            bg-color="#00d769"
+            text-color="#ffffff"
+            upsell-accept-url="https://luminarabemestar.com/obrigado/"
+            offer-id="3aq7uk4"
+            offer-type="downsell"
+            upsell-reject-url="https://luminarabemestar.com/obrigado/"
+          >
+            SIM, QUERO MANTER MEU RESULTADO E MINHA PROSPERIDADE
+          </cakto-upsell-accept>
+          <cakto-upsell-reject
+            upsell-reject-url="https://luminarabemestar.com/obrigado/"
+          >
+            Não, obrigado. Vou seguir sem a Âncora.
+          </cakto-upsell-reject>
+        </cakto-upsell-buttons>
+        <script type="text/javascript" src="https://caktoscripts.nyc3.cdn.digitaloceanspaces.com/upsell.js"></script>
+      </div>
+      <!-- CAKTO - Botões de upsell de 1 clique -->
 
     </div>
   </section>

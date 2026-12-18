@@ -17,9 +17,6 @@
   <link rel="dns-prefetch" href="https://license.vturb.com">
   <!-- ======================================== -->
 
-  <!-- WIAPY: script do checkout -->
-  <script src="https://wiapy.com/sell/1.0.0/sell.min.js"></script>
-
   <style>
     :root {
       --bg: #0a0a0f;
@@ -111,9 +108,17 @@
       .buy-wrap { max-width: none; }
       .hotmart-box { padding: 0; border-radius: 12px; overflow: hidden; }
     }
+    /* botão de aceitar (Cakto) no mesmo visual de antes */
+    cakto-upsell-accept { display: block; width: 100%; }
+    cakto-upsell-accept::part(button) {
+      width: 100%; background-color: #00d769; color: #fff; font-family: system-ui, -apple-system, Roboto, sans-serif; font-size: 17px; font-weight: 600;
+      padding: 14px 28px; border-radius: 10px; border: 0; cursor: pointer;
+    }
+    cakto-upsell-accept::part(button):hover { background-color: #00b85a; }
     /* recusa invisível */
-    #wiapy_upsell a:last-of-type { color: transparent !important; }
-    #wiapy_upsell a:last-of-type:hover { color: transparent !important; }
+    cakto-upsell-reject { display: block; margin-top: 16px; }
+    cakto-upsell-reject::part(button) { background: transparent !important; color: transparent !important; border: 0 !important; box-shadow: none !important; font-size: 11px; }
+    cakto-upsell-reject::part(button):hover { color: transparent !important; }
 
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
   </style>
@@ -138,28 +143,32 @@
       </div>
     </section>
 
-    <!-- ================= BOTÃO DE COMPRA (WIAPY) =================
+    <!-- ================= BOTÃO DE COMPRA (CAKTO) =================
          Botão de upsell embaixo do vídeo. Fica escondido e aparece quando o vídeo chega em 06:11. -->
     <section class="buy-wrap" id="buy-wrap" aria-label="Comprar">
       <div class="hotmart-box">
-        <!-- WIAPY - Botão de upsell -->
-        <div id="wiapy_upsell"></div>
-        <script>
-          initWiapyUpsell({
-            linkUrl: "https://pay.wiapy.com/checkout/6b1216a437897eabec186297",
-            linkText: "ACESSAR MEU PRODUTO",
-            styles: {
-              backgroundColor: "#00d769",
-              hoverBackgroundColor: "#00b85a",
-              fontSize: "17px",
-              borderRadius: "10px"
-            },
-            refusalLinkUrl: "https://down1prospe.netlify.app/",
-            refusalLinkText: "Não, vou perder essa chance",
-            refusalLinkColor: "transparent"
-          });
-        </script>
-        <!-- WIAPY - Botão de upsell -->
+        <!-- CAKTO - Botões de upsell de 1 clique (oferta w5adheb) -->
+        <div id="cakto_upsell">
+          <cakto-upsell-buttons>
+            <cakto-upsell-accept
+              bg-color="#00d769"
+              text-color="#ffffff"
+              upsell-accept-url="https://luminarabemestar.com/up2/"
+              offer-id="w5adheb"
+              offer-type="upsell"
+              upsell-reject-url="https://luminarabemestar.com/down1/"
+            >
+              ACESSAR MEU PRODUTO
+            </cakto-upsell-accept>
+            <cakto-upsell-reject
+              upsell-reject-url="https://luminarabemestar.com/down1/"
+            >
+              Não, vou perder essa chance
+            </cakto-upsell-reject>
+          </cakto-upsell-buttons>
+          <script type="text/javascript" src="https://caktoscripts.nyc3.cdn.digitaloceanspaces.com/upsell.js"></script>
+        </div>
+        <!-- CAKTO - Botões de upsell de 1 clique -->
       </div>
     </section>
 
