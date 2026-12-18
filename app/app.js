@@ -396,6 +396,25 @@
     return `<div class="card mt3" style="text-align:left"><b>Coloque o app na tela inicial</b><p class="small muted mt1">${ios ? "No Safari, toque em Compartilhar (□↑) e depois em “Adicionar à Tela de Início”." : "No Chrome, toque no menu ⋮ e depois em “Instalar app” ou “Adicionar à tela inicial”."}</p></div>`;
   }
 
+  // "Acelere seus resultados!": upsells e order bumps da Cakto
+  function acelereBlock() {
+    const L = CFG.acelere || []; if (!L.length) return "";
+    return `<section class="mt4" aria-labelledby="acl"><h2 id="acl">Acelere seus resultados!</h2>
+      <p class="small dim mt1">Se você já comprou algum destes, é só ignorar: ele já está liberado para você.</p>
+      ${L.map((x) => `<a href="${esc(x.link)}" target="_blank" rel="noopener" class="card acl mt2 ${x.destaque ? "acl-hot" : ""}">
+        <span class="acl-e" aria-hidden="true">${x.emoji || "✨"}</span>
+        <span class="grow">${x.destaque ? '<span class="tag">Combo · 30% OFF</span><br>' : ""}<b>${esc(x.titulo)}</b><br><span class="small muted">${esc(x.linha || "")}</span><br>
+          <span class="small">${x.de ? `<s class="dim">${esc(x.de)}</s> ` : ""}<b class="gold">${esc(x.preco)}</b></span></span>
+        <span class="gold acl-go" aria-hidden="true">→</span></a>`).join("")}
+    </section>`;
+  }
+  function comunidadeCard() {
+    const url = CFG.comunidade; if (!url) return "";
+    return `<a href="${esc(url)}" target="_blank" rel="noopener" class="card acl mt3"><span class="acl-e" aria-hidden="true">👥</span>
+      <span class="grow"><b>Entre na nossa comunidade</b><br><span class="small muted">Grupo no WhatsApp para conversar com quem também está no Último Desejo.</span></span>
+      <span class="gold acl-go" aria-hidden="true">→</span></a>`;
+  }
+
   function weekCard() {
     const t = today(), ws = weekStart(t), L = ["S", "T", "Q", "Q", "S", "S", "D"];
     let on = 0;
@@ -431,6 +450,8 @@
         <div class="bar mt2"><i style="width:${lv.pct}%"></i></div>
         <p class="small dim mt1">${lv.next ? `Faltam ${lv.remaining} ${lv.remaining === 1 ? "sessão" : "sessões"} para ${lv.next.name}` : "Você chegou ao nível máximo"}</p></div>
       ${offer && r.complete ? `<aside class="prod mt2" aria-label="Recomendação" ${themeVars(offer)}><a href="#/loja/${offer.slug}" style="display:block"><img src="${offer.thumb}" alt=""><div class="in"><span class="small dim">Para ir além</span><h3 class="mt1">${esc(offer.title)}</h3><p class="small muted mt1">${esc(offer.subtitle)}</p><p class="mt2" style="color:var(--a);font-weight:600">Conhecer →</p></div></a></aside>` : ""}
+      ${comunidadeCard()}
+      ${acelereBlock()}
       ${installHint()}
     </div>`;
   }
@@ -621,6 +642,7 @@
   // loja
   function viewLoja() {
     return `<div class="fade"><div class="eyebrow">Loja</div><h1 class="mt1">Complementos</h1><p class="muted">Opcionais. O Último Desejo é completo por si só.</p>
+      ${acelereBlock()}
       ${C.products.map((p) => `<a href="#/loja/${p.slug}" class="prod mt3" style="display:block" ${themeVars(p)}><img src="${p.thumb}" alt=""><div class="in"><h3>${esc(p.title)}</h3><p class="small muted mt1">${esc(p.subtitle)}</p>
         <p class="mt2" style="color:var(--a);font-weight:600">${owns(p.slug) ? "✓ Você já tem · Acessar →" : `${brl(p.priceCents)} · Conhecer →`}</p></div></a>`).join("")}</div>`;
   }
@@ -675,6 +697,7 @@
       <div class="card mt2"><p class="small muted">Seu progresso fica salvo neste aparelho. Para levar para outro celular, salve uma cópia e restaure lá.</p>
         <button class="btn btn-secondary btn-block mt2" data-act="export">Salvar uma cópia do meu progresso</button>
         <label class="btn btn-secondary btn-block mt2" for="imp">Restaurar uma cópia</label><input id="imp" type="file" accept="application/json,.json" hidden></div>
+      ${comunidadeCard()}
       <a href="#/loja" class="btn btn-secondary btn-block mt3">Loja de complementos</a>
       ${sup.whatsapp || sup.email ? `<div class="card mt3"><b>Precisa de ajuda?</b><p class="small muted mt1">Fale com o suporte${sup.whatsapp ? ` pelo <a class="link" href="https://wa.me/${esc(sup.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>` : ""}${sup.email ? ` ou pelo e-mail <a class="link" href="mailto:${esc(sup.email)}">${esc(sup.email)}</a>` : ""}.</p></div>` : ""}
       ${installHint()}

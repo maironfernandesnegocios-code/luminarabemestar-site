@@ -183,3 +183,9 @@ ul.check li::before { content: "✓"; position: absolute; left: 0; color: var(--
 .bounce { animation: bounce 1.6s ease-in-out infinite; }
 @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .bounce { animation: none; } }
+
+/* Acelere seus resultados / comunidade */
+.acl { display: flex; gap: 14px; align-items: center; padding: 14px 16px; }
+.acl-e { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 1.4rem; background: rgb(255 255 255 / .05); }
+.acl-go { flex: none; font-size: 1.2rem; }
+.acl-hot { border-color: var(--gold); box-shadow: 0 10px 30px -16px rgb(223 191 131 / .6); }
